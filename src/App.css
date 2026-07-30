@@ -78,13 +78,14 @@ select {
 
 .app-header {
   display: flex;
-  align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
-  padding: 36px clamp(20px, 4vw, 56px) 20px;
+  align-items: flex-start;
+  gap: 32px;
+
   max-width: 1200px;
-  width: 100%;
   margin: 0 auto;
+
+  padding: 28px clamp(20px, 4vw, 56px) 16px;
 }
 
 .app-title {
@@ -175,6 +176,11 @@ select {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.salary-editor .btn {
+  border-radius: 999px;
+  padding: 12px 22px;
 }
 
 .salary-input {
@@ -300,6 +306,35 @@ select {
 }
 
 /* ===================================================================
+   Dashboard Header
+=================================================================== */
+
+.dashboard-header {
+  margin-bottom: 28px;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dashboard-header h1 {
+  margin: 8px 0 6px;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+}
+
+.dashboard-header p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* ===================================================================
    Inline forms
 =================================================================== */
 
@@ -337,6 +372,31 @@ select {
   gap: 8px;
   flex: 1 1 100%;
   justify-content: flex-end;
+}
+
+/* ==========================
+   Budget Summary
+========================== */
+
+.salary-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.salary-month {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.salary-amount {
+  margin: 2px 0 10px;
+  font-size: 24px;   /* was 32px */
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
 }
 
 /* ===================================================================
@@ -601,29 +661,30 @@ select:focus-visible {
 .nav-menu {
   display: flex;
   gap: 14px;
-  margin-top: 18px;
   flex-wrap: wrap;
 }
 
 .nav-link {
   text-decoration: none;
-  color: #475569;
+  color: var(--text-secondary);
   background: #f8fafc;
   padding: 10px 18px;
   border-radius: 999px;
   font-weight: 600;
-  transition: all 0.25s ease;
   border: 1px solid transparent;
+  transition: all 0.25s ease;
 }
 
 .nav-link:hover {
-  background: #2f7d73;
-  color: white;
+  background: #ffffff;
+  color: var(--accent);
+  border-color: rgba(47, 125, 115, 0.25);
+  box-shadow: 0 8px 20px rgba(47, 125, 115, 0.12);
   transform: translateY(-2px);
 }
 
 .nav-link.active {
-  background: #2f7d73;
+  background: var(--accent);
   color: white;
-  box-shadow: 0 6px 16px rgba(47, 125, 115, 0.25);
+  box-shadow: 0 10px 24px rgba(47, 125, 115, 0.25);
 }

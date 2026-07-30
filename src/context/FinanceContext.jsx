@@ -41,6 +41,16 @@ export function FinanceProvider({ children }) {
     loadData("salary", 0)
   );
 
+const [budgetMonth, setBudgetMonth] = useState(() =>
+  loadData(
+    "budgetMonth",
+    new Date().toLocaleString("default", {
+      month: "long",
+      year: "numeric",
+    })
+  )
+);
+
   const [bills, setBills] = useState(() =>
     loadData("bills", [])
   );
@@ -77,6 +87,9 @@ export function FinanceProvider({ children }) {
   const [goalTransactions, setGoalTransactions] = useState(() =>
     loadData("goalTransactions", [])
   );
+  const [budgetHistory, setBudgetHistory] = useState(() =>
+  loadData("budgetHistory", [])
+);
   const [activities, setActivities] = useState(() =>
   loadData("activities", [])
 );
@@ -114,6 +127,20 @@ export function FinanceProvider({ children }) {
       JSON.stringify(goalTransactions)
     );
   }, [goalTransactions]);
+
+useEffect(() => {
+  localStorage.setItem(
+    "budgetHistory",
+    JSON.stringify(budgetHistory)
+  );
+}, [budgetHistory]);
+
+useEffect(() => {
+  localStorage.setItem(
+    "budgetMonth",
+    JSON.stringify(budgetMonth)
+  );
+}, [budgetMonth]);
 
   // -------------------------
   // BILL FUNCTIONS
@@ -317,6 +344,51 @@ const deleteGoal = (goalKey) => {
   );
 };
 // -------------------------
+// CLOSE MONTH
+// -------------------------
+
+const closeMonth = () => {
+  const confirmClose = window.confirm(
+    `Close ${budgetMonth} budget?`
+  );
+
+  if (!confirmClose) return;
+
+  const snapshot = {
+    id: makeId("budget"),
+    month: budgetMonth,
+    salary,
+    bills,
+    expenses,
+    goalTransactions,
+    remaining,
+    closedOn: new Date().toLocaleString(),
+  };
+
+  setBudgetHistory((prev) => [
+    snapshot,
+    ...prev,
+  ]);
+
+  // Reset monthly data
+  setSalary(0);
+  setBills([]);
+  setExpenses([]);
+  setActivities([]);
+
+ // Move to the next budget month
+const current = new Date(`${budgetMonth} 1`);
+current.setMonth(current.getMonth() + 1);
+
+setBudgetMonth(
+  current.toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  })
+);
+};
+
+// -------------------------
 // RESET ALL DATA
 // -------------------------
 
@@ -355,7 +427,15 @@ const resetAllData = () => {
   });
 
   setGoalTransactions([]);
-  setActivities([]);
+setActivities([]);
+setBudgetHistory([]);
+
+setBudgetMonth(
+  new Date().toLocaleString("default", {
+    month: "long",
+    year: "numeric",
+  })
+);
 };
 // -------------------------
 // EXPORT CSV
@@ -455,6 +535,13 @@ const exportCSV = () => {
   // -------------------------
 
   const value = {
+
+    budgetMonth,
+    setBudgetMonth,
+   
+     budgetHistory,
+    closeMonth,
+
     salary,
     setSalary,
 
@@ -467,12 +554,12 @@ const exportCSV = () => {
     addExpense,
     deleteExpense,
 
-   goals,
-addGoal,
-deleteGoal,
-contributeToGoal,
-withdrawFromGoal,
-updateGoal,
+    goals,
+    addGoal,
+    deleteGoal,
+    contributeToGoal,
+    withdrawFromGoal,
+    updateGoal,
 
 goalTransactions,
 activities,

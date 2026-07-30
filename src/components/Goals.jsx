@@ -143,16 +143,16 @@ export default function Goals() {
             }
           />
 
-          <input
-            placeholder="Deadline"
-            value={newGoal.deadline}
-            onChange={(e) =>
-              setNewGoal({
-                ...newGoal,
-                deadline: e.target.value,
-              })
-            }
-          />
+<input
+  type="date"
+  value={newGoal.deadline}
+  onChange={(e) =>
+    setNewGoal({
+      ...newGoal,
+      deadline: e.target.value,
+    })
+  }
+/>
 
           <div style={{ display: "flex", gap: "10px" }}>
             <button
@@ -260,40 +260,40 @@ export default function Goals() {
               marginBottom: "15px",
             }}
           >
-            <input
-              value={editData.name}
-              placeholder="Goal Name"
-              onChange={(e) =>
-                setEditData({
-                  ...editData,
-                  name: e.target.value,
-                })
-              }
-            />
+           <input
+  type="text"
+  value={editData.name}
+  placeholder="Goal Name"
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      name: e.target.value,
+    })
+  }
+/>
 
-            <input
-              type="number"
-              value={editData.target}
-              placeholder="Target Amount"
-              onChange={(e) =>
-                setEditData({
-                  ...editData,
-                  target: e.target.value,
-                })
-              }
-            />
+<input
+  type="number"
+  value={editData.target}
+  placeholder="Target Amount"
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      target: e.target.value,
+    })
+  }
+/>
 
-            <input
-              value={editData.deadline}
-              placeholder="Deadline"
-              onChange={(e) =>
-                setEditData({
-                  ...editData,
-                  deadline: e.target.value,
-                })
-              }
-            />
-
+<input
+  type="date"
+  value={editData.deadline}
+  onChange={(e) =>
+    setEditData({
+      ...editData,
+      deadline: e.target.value,
+    })
+  }
+/>
             <div
               style={{
                 display: "flex",
